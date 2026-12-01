@@ -1,45 +1,116 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Kaito AI</title><meta name="description" content="Kaito AI - منصة ذكاء اصطناعي عربية">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08070d">
+<title>Kaito AI</title>
+<meta name="description" content="Kaito AI - مساحة ذكاء اصطناعي عربية">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="logo">K</div><div><b>Kaito AI</b><small>ذكاء اصطناعي</small></div></div>
-  <nav>
-    <button class="nav active" data-section="chat">💬 <span>الدردشة</span></button>
-    <button class="nav" data-section="images">🖼️ <span>الصور</span></button>
-    <button class="nav" data-section="writing">✍️ <span>الكتابة</span></button>
-    <button class="nav" data-section="coding">💻 <span>البرمجة</span></button>
-    <button class="nav" data-section="developer">⚙️ <span>حسابات المطور</span></button>
-  </nav>
-  <div class="side-note">نسخة تجريبية — يلزم ربط Backend وAPI للإنتاج.</div>
-</aside>
-<main class="main">
-<header><button id="menu" class="icon">☰</button><div><h1 id="title">الدردشة</h1><p id="subtitle">تحدث مع Kaito AI</p></div></header>
-<section id="chat" class="section active">
-  <div class="card chatbox"><div id="messages" class="messages"><div class="welcome"><div class="bigK">K</div><h2>مرحباً بك في Kaito AI</h2><p>اكتب رسالتك لبدء المحادثة.</p></div></div>
-  <div class="composer"><textarea id="chatInput" placeholder="اكتب رسالتك هنا..."></textarea><button id="send" class="primary">إرسال</button></div></div>
-</section>
-<section id="images" class="section">
-  <div class="tabs"><button class="mode active" data-mode="normal">صور عادية <small>10 يوميًا</small></button><button class="mode" data-mode="product">صور المنتجات والمشاريع <small>20 يوميًا</small></button></div>
-  <div class="card">
-    <h2 id="imageTitle">إنشاء صورة</h2><p id="imageHint">أنشئ أي نوع من الصور من وصفك.</p>
-    <label>الوصف<textarea id="imagePrompt" placeholder="صف الصورة التي تريد إنشاءها..."></textarea></label>
-    <div id="productFields" class="hidden">
-      <label>صورة المنتج<input id="productImage" type="file" accept="image/*"></label>
-      <button id="template" class="secondary">استخدام القالب الاحترافي</button>
-      <div class="grid"><input id="pColor" placeholder="الألوان المطلوبة"><input id="pFont" placeholder="نوع الخط"><input id="pStyle" placeholder="الستايل"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div><strong>Kaito AI</strong><span>AI WORKSPACE</span></div>
     </div>
-    <button id="generate" class="primary wide">توليد الصورة</button><div id="imageResult" class="result"></div>
-  </div>
-</section>
-<section id="writing" class="section"><div class="card"><h2>الكتابة</h2><p>اكتب محتوى، منشورات، وصف منتجات أو نصوص.</p><textarea class="large" placeholder="اكتب ما تريد من Kaito AI..."></textarea><button class="primary wide" disabled>توليد — يحتاج Backend</button></div></section>
-<section id="coding" class="section"><div class="card"><h2>البرمجة</h2><p>مساعد برمجي مفتوح بدون حد يومي في التصميم المطلوب.</p><textarea class="large" placeholder="اكتب طلبك البرمجي..."></textarea><button class="primary wide" disabled>تشغيل — يحتاج Backend</button></div></section>
-<section id="developer" class="section"><div class="card"><h2>حسابات المطور</h2><a class="social" href="https://instagram.com/k_y__14" target="_blank">Instagram: @k_y__14</a><div class="social muted">YouTube: القناة قريبًا</div></div></section>
-</main></div>
+    <button class="new-chat" id="newChat">＋ محادثة جديدة</button>
+    <div class="nav-title">مساحتك</div>
+    <nav>
+      <button class="nav active" data-section="chat"><span class="nav-icon">✦</span>الدردشة</button>
+      <button class="nav" data-section="images"><span class="nav-icon">▧</span>الصور</button>
+      <button class="nav" data-section="writing"><span class="nav-icon">Aa</span>الكتابة</button>
+      <button class="nav" data-section="coding"><span class="nav-icon">&lt;/&gt;</span>البرمجة</button>
+    </nav>
+    <div class="nav-title lower">المطور</div>
+    <button class="nav" data-section="developer"><span class="nav-icon">◎</span>حسابات المطور</button>
+    <div class="side-footer"><span class="status-dot"></span> Kaito AI • جاهز</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="menu">☰</button>
+      <div>
+        <div class="eyebrow">KAITO AI</div>
+        <h1 id="title">مساحة الذكاء الاصطناعي</h1>
+      </div>
+      <div class="top-actions"><span class="pill">PROTOTYPE</span></div>
+    </header>
+
+    <section id="chat" class="section active">
+      <div class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-badge">K</div>
+        <div class="hero-copy">
+          <span class="kicker">مرحبًا بك</span>
+          <h2>ماذا تريد أن تبني اليوم؟</h2>
+          <p>دردشة، صور، كتابة وبرمجة — كلها في مساحة واحدة.</p>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card" data-open="images"><span>▧</span><b>إنشاء صورة</b><small>صورة عادية أو منتج</small></button>
+        <button class="quick-card" data-open="writing"><span>Aa</span><b>ابدأ بالكتابة</b><small>محتوى ووصف وأفكار</small></button>
+        <button class="quick-card" data-open="coding"><span>&lt;/&gt;</span><b>اكتب كود</b><small>مساعد برمجي</small></button>
+      </div>
+      <div class="card chatbox">
+        <div id="messages" class="messages">
+          <div class="empty-chat"><div class="mini-k">K</div><h3>تحدث مع Kaito</h3><p>اكتب طلبك في الأسفل للبدء.</p></div>
+        </div>
+        <div class="composer">
+          <textarea id="chatInput" rows="1" placeholder="اكتب رسالتك إلى Kaito AI..."></textarea>
+          <button id="send" class="send-btn">↑</button>
+        </div>
+        <small class="disclaimer">قد تحتاج بعض الميزات إلى ربط Backend وواجهة API.</small>
+      </div>
+    </section>
+
+    <section id="images" class="section">
+      <div class="section-head"><div><span class="kicker">IMAGE STUDIO</span><h2>استوديو الصور</h2><p>اختر الوضع المناسب ثم جهّز طلبك.</p></div></div>
+      <div class="mode-grid">
+        <button class="mode active" data-mode="normal"><span class="mode-icon">✦</span><b>صور عادية</b><small>إنشاء أي نوع من الصور • 10 يوميًا</small></button>
+        <button class="mode" data-mode="product"><span class="mode-icon">▣</span><b>صور المنتجات والمشاريع</b><small>إعلانات احترافية • 20 يوميًا</small></button>
+      </div>
+      <div class="card studio">
+        <div class="studio-head"><div><h3 id="imageTitle">صور عادية</h3><p id="imageHint">يمكنك إنشاء صورة من وصفك أو رفع صورة من جهازك كمرجع.</p></div><span class="counter" id="counter">10/10</span></div>
+
+        <div class="upload-box" id="normalUploadBox">
+          <input id="normalImage" type="file" accept="image/*" hidden>
+          <div class="upload-icon">＋</div>
+          <b>ارفع صورة مرجعية</b>
+          <span>اختياري • PNG / JPG / WEBP</span>
+          <button class="outline" id="normalUploadBtn">اختيار من الجهاز</button>
+          <div id="normalPreview" class="preview hidden"></div>
+        </div>
+
+        <div id="productFields" class="product-panel hidden">
+          <label class="field"><span>صورة المنتج</span><input id="productImage" type="file" accept="image/*"></label>
+          <button id="template" class="outline">استخدام القالب الاحترافي الجاهز</button>
+          <div class="three"><input id="pColor" placeholder="الألوان"><input id="pFont" placeholder="نوع الخط"><input id="pStyle" placeholder="الستايل"></div>
+        </div>
+
+        <label class="field"><span>الوصف / التعليمات</span><textarea id="imagePrompt" rows="5" placeholder="صف الصورة التي تريد إنشاءها بالتفصيل..."></textarea></label>
+        <button id="generate" class="primary wide">✦ توليد الصورة</button>
+        <div id="imageResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="writing" class="section">
+      <div class="section-head"><div><span class="kicker">WRITING</span><h2>الكتابة</h2><p>حوّل أفكارك إلى محتوى واضح واحترافي.</p></div></div>
+      <div class="card tool-card"><textarea class="large" placeholder="مثال: اكتب لي وصفًا احترافيًا لمنتج..."></textarea><button class="primary wide" disabled>إنشاء النص — يحتاج Backend</button></div>
+    </section>
+
+    <section id="coding" class="section">
+      <div class="section-head"><div><span class="kicker">CODE LAB</span><h2>البرمجة</h2><p>مساعد برمجي مفتوح كما صممناه للمشروع.</p></div></div>
+      <div class="card tool-card"><textarea class="large" placeholder="مثال: ابنِ لي صفحة تسجيل دخول بـ HTML وCSS..."></textarea><button class="primary wide" disabled>تشغيل — يحتاج Backend</button></div>
+    </section>
+
+    <section id="developer" class="section">
+      <div class="section-head"><div><span class="kicker">DEVELOPER</span><h2>حسابات المطور</h2><p>تابع تحديثات Kaito AI.</p></div></div>
+      <div class="developer-card card"><a href="https://instagram.com/k_y__14" target="_blank" rel="noopener"><span>Instagram</span><b>@k_y__14</b><i>↗</i></a><div><span>YouTube</span><b>القناة قريبًا</b><i>•</i></div></div>
+    </section>
+  </main>
+</div>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
